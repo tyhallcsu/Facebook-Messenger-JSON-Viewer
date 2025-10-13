@@ -7,9 +7,22 @@
     <title>Facebook Messenger JSON Viewer</title>
     <link rel="icon" href="./assets/icon.png" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="evidence.css">
 </head>
 
 <body>
+    <!-- Evidence header/footer (shown only at print time) -->
+    <div class="print-header" id="evidenceHeader" aria-hidden="true">
+        <div class="print-title">Facebook Messenger Conversation: <span id="phThread">unknown</span></div>
+        <div class="print-meta">
+            Exported: <span id="phDate"></span> • JSON SHA‑256: <span id="phHash">—</span> • Timezone: <span id="phTz"></span>
+        </div>
+    </div>
+    <div class="print-footer" aria-hidden="true">
+        <div>Source: Original Facebook Messenger JSON export</div>
+        <div class="print-page-number"></div>
+    </div>
+
     <div class="container">
         <!-- Settings Section -->
         <div class="settings">
@@ -69,6 +82,12 @@
         </div>
 
         <!-- Chat Section -->
+        <div class="export-bar">
+            <button id="btnPrint" title="Recommended: preserves selectable text">Print / Save as PDF</button>
+            <button id="btnExportPDF" title="Alternate generator (image-based)">Export to PDF (alt)</button>
+            <label class="evidence-toggle"><input type="checkbox" id="cbEvidenceMode" checked> Evidence mode (header, SHA‑256)</label>
+            <span class="hint">Tip: In the print dialog, enable “Background graphics”.</span>
+        </div>
         <div class="chat-container">
             <h3>
                 Conversation: <span id="threadName">unknown</span>
@@ -81,6 +100,7 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="evidence-export.js"></script>
 </body>
 
 </html>

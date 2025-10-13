@@ -1,0 +1,157 @@
+/* === Evidence export & print styles === */
+.export-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0 12px;
+}
+.export-bar button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #999;
+  background: #f6f6f6;
+  cursor: pointer;
+}
+.export-bar .hint { font-size: 12px; color: #666; }
+.evidence-toggle { font-size: 13px; color: #333; display:flex; gap:6px; align-items:center; }
+
+.print-header, .print-footer { display: none; }
+
+@media print {
+  @page { size: letter; margin: 0.6in; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Hide interactive UI in print */
+  .settings, #settingsIcon, .export-bar, .file-upload, .drop-zone, .file-drop, input[type="file"] { display: none !important; }
+  .chat-container { box-shadow: none !important; margin: 0 !important; }
+  /* Print header/footer */
+  .print-header, .print-footer { display: block; position: fixed; left: 0; right: 0; font-size: 12px; color: #222; background: white; }
+  .print-header { top: 0; border-bottom: 1px solid #ccc; padding: 6px 0; }
+  .print-footer { bottom: 0; border-top: 1px solid #ccc; padding: 6px 0; display: flex; justify-content: space-between; }
+  .print-title { font-weight: 700; }
+  /* Top/bottom spacers so content doesn't overlap the header/footer */
+  .print-body { margin-top: 48px !important; margin-bottom: 42px !important; }
+  /* Avoid awkward splits */
+  .message, .media-preview, .day-divider { break-inside: avoid; page-break-inside: avoid; }
+  .print-page-number::after { content: "Page " counter(page); }
+  /* Allow dev to turn off evidence header/footer */
+  .evidence-off .print-header, .evidence-off .print-footer { display: none !important; }
+}
+
+
+/* === FULL-LENGTH OVERRIDES to prevent clipped scroll areas when printing === */
+/* Remove fixed heights and scrolling so the entire thread renders across pages */
+@media print {
+  html, body { height: auto !important; }
+  * { overflow: visible !important; }
+  .container,
+  .content,
+  .chat-container,
+  .messages,
+  .message-list,
+  .message-container,
+  .scroll,
+  .scroll-y,
+  .scrollable,
+  [class*="container"],
+  [class*="scroll"],
+  [id*="container"],
+  [id*="scroll"] {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  /* Some libs set transforms that confuse print layout; neutralize common cases */
+  .chat-container,
+  .messages,
+  .message-list { transform: none !important; }
+}
+
+/* === WIDE LAYOUT FOR PRINT/EXPORT === */
+@media print {
+  /* Collapse multi-column/grid layouts into a single full-width column */
+  .container, .content, .main, .app, .root {
+    width: 100% !important;
+    max-width: none !important;
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    column-gap: 0 !important;
+  }
+  /* Hide sidebars/menus/panels */
+  .sidebar, .left, .left-panel, .menu, .nav, .thread-list, .conversation-list,
+  [class*="sidebar"], [class*="left-"], [class*="left_"], [class*="side-"],
+  #sidebar, #left, #menu, #nav {
+    display: none !important;
+  }
+  /* Make chat area use the full printable width */
+  .chat-container, .messages, .message-list, .message-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  /* Prevent narrow inner wrappers */
+  .chat-container > *, .messages > *, .message-list > * {
+    max-width: 100% !important;
+  }
+}
+
+/* Apply the same widening when using the html2pdf fallback (screen media) */
+.exporting .container, .exporting .content, .exporting .main, .exporting .app, .exporting .root {
+  width: 100% !important;
+  max-width: none !important;
+  display: block !important;
+  grid-template-columns: 1fr !important;
+  column-gap: 0 !important;
+}
+.exporting .sidebar, .exporting .left, .exporting .left-panel, .exporting .menu, .exporting .nav, .exporting .thread-list, .exporting .conversation-list,
+.exporting [class*="sidebar"], .exporting [class*="left-"], .exporting [class*="left_"], .exporting [class*="side-"],
+.exporting #sidebar, .exporting #left, .exporting #menu, .exporting #nav {
+  display: none !important;
+}
+.exporting .chat-container, .exporting .messages, .exporting .message-list, .exporting .message-container {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.exporting .chat-container > *, .exporting .messages > *, .exporting .message-list > * {
+  max-width: 100% !important;
+}
+
+/* === DO NOT SPLIT BUBBLES ACROSS PAGES === */
+@media print {
+  .message, .message-row, .msg, .bubble, .message .bubble {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    -webkit-column-break-inside: avoid !important;
+    -webkit-region-break-inside: avoid !important;
+  }
+}
+/* Apply same during html2pdf fallback */
+.exporting .message, .exporting .message-row, .exporting .msg, .exporting .bubble, .exporting .message .bubble {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  -webkit-column-break-inside: avoid !important;
+  -webkit-region-break-inside: avoid !important;
+}
+
+/* Neutralize transforms during export; they can confuse pagination/sizing */
+.exporting .chat-container, .exporting .messages, .exporting .message-list, .exporting [class*="message"] {
+  transform: none !important;
+}
+
+/* Ensure everything expands and nothing is clipped during alt export */
+.exporting, .exporting html, .exporting body,
+.exporting .container, .exporting .content, .exporting .chat-container,
+.exporting .messages, .exporting .message-list, .exporting .message-container {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
