@@ -29,8 +29,8 @@
             <strong>Facebook Messenger JSON Viewer</strong>
             <br>
             <small class="footer">
-                © 2025 DuckCIT. All rights reserved |
-                <a href="https://github.com/DuckCIT/Facebook-Messenger-JSON-Viewer" target="_blank">Src & Usage</a>
+                © 2025 sharmanhall. All rights reserved |
+                <a href="https://github.com/tyhallcsu/Facebook-Messenger-JSON-Viewer" target="_blank">Src & Usage</a>
             </small>
             <hr>
             <small>Select a Messenger JSON file to view</small>
@@ -80,14 +80,7 @@
                 </a>
             </div>
         </div>
-
         <!-- Chat Section -->
-        <div class="export-bar">
-            <button id="btnPrint" title="Recommended: preserves selectable text">Print / Save as PDF</button>
-            <button id="btnExportPDF" title="Alternate generator (image-based)">Export to PDF (alt)</button>
-            <label class="evidence-toggle"><input type="checkbox" id="cbEvidenceMode" checked> Evidence mode (header, SHA‑256)</label>
-            <span class="hint">Tip: In the print dialog, enable “Background graphics”.</span>
-        </div>
         <div class="chat-container">
             <h3>
                 Conversation: <span id="threadName">unknown</span>
@@ -97,7 +90,14 @@
             <div id="chat"></div>
             <div id="loading">No data available</div>
         </div>
+    
+    <!-- Floating export dock (does not affect layout) -->
+    <div class="export-dock" role="region" aria-label="Export controls">
+        <button id="btnPrint" title="Recommended: preserves selectable text">Print / Save as PDF</button>
+        <button id="btnExportPDF" title="Alternate generator (image-based)">Export to PDF (alt)</button>
+        <label class="evidence-toggle"><input type="checkbox" id="cbEvidenceMode" checked> Evidence mode (header, SHA‑256)</label>
     </div>
+
 
     <script src="script.js"></script>
     <script src="evidence-export.js"></script>

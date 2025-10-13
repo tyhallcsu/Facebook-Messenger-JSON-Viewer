@@ -1,4 +1,5 @@
 /* === Evidence export & print styles === */
+.export-bar{display:none;}
 .export-bar {
   display: flex;
   gap: 8px;
@@ -154,4 +155,35 @@
   height: auto !important;
   max-height: none !important;
   overflow: visible !important;
+}
+
+
+/* === Floating export dock to avoid layout shift === */
+.export-dock {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,.12);
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  z-index: 9999;
+}
+.export-dock button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #999;
+  background: #f6f6f6;
+  cursor: pointer;
+}
+.export-dock .evidence-toggle { font-size: 13px; color: #333; display:flex; align-items:center; gap:6px; }
+@media (max-width: 900px) {
+  .export-dock { top: auto; right: auto; bottom: 16px; left: 50%; transform: translateX(-50%); }
+}
+@media print {
+  .export-dock { display: none !important; }
 }
