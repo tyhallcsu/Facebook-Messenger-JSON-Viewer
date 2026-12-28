@@ -1,4 +1,16 @@
+![Messenger JSON Viewer — Local files   /   Print preview](guide.svg)
+
 # Facebook Messenger JSON Viewer
+
+## Preview a conversation for print
+
+This [fork](https://github.com/tyhallcsu/Facebook-Messenger-JSON-Viewer) adds [print styles](evidence.css) and [export controls](evidence-export.js) to the [upstream viewer](https://github.com/DuckCIT/Facebook-Messenger-JSON-Viewer). For these controls, open [index.html](index.html) from a local checkout.
+
+1. Select a copy of one Messenger JSON file. Preserve the original separately.
+2. Choose **Print / Save as PDF** for selectable text. Compare the first and last visible messages, time zone and page breaks with your source before sharing.
+3. Check the print header for the file digest. A digest can help identify the input file. It cannot establish authorship or show whether the export is complete.
+
+Use a fictional thread for screenshots. Check print headers and footers for identifying information as well as the messages themselves.
 
 ## Overview
 The Facebook Messenger JSON Viewer is a tool designed to help users view and analyze their Facebook Messenger data in a more readable format. This tool converts JSON files exported from Facebook Messenger into an easy-to-navigate interface.
